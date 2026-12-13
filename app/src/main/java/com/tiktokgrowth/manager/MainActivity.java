@@ -104,10 +104,6 @@ void showAccounts() {
     addButton("Back to Dashboard", () -> showDashboard());
 }
 
-
-        addButton("Back", () -> showDashboard());
-    }
-
     void showAnalytics(String title) {
         setup(title);
         addText("Connect your authorized TikTok account to display real statistics.",18);
