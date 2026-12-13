@@ -1,7 +1,9 @@
 
 package com.tiktokgrowth.manager;
 
-import android.app.Activity;
+import android.content.SharedPreferences;
+import java.util.HashSet;
+import java.util.Set;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.view.Gravity;
