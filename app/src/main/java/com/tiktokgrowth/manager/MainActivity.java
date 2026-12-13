@@ -40,13 +40,17 @@ public class MainActivity extends Activity {
         layout.addView(t);
     }
 
-    void addButton(String value, Runnable action) {
-        Button b = new Button(this);
-        b.setText(value);
-        layout.addView(b);
-        b.setOnClickListener(v -> action.run());
-    }
+  void addButton(String value, Runnable action) {
+    Button b = new Button(this);
+    b.setText(value);
+    layout.addView(b);
 
+    b.setOnClickListener(v -> {
+        Toast.makeText(this, "Button clicked",
+                Toast.LENGTH_SHORT).show();
+        action.run();
+    });
+}
     void showDashboard() {
         setup("TikTok Growth Manager");
 
