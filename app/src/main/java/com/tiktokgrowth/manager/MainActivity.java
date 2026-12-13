@@ -61,7 +61,6 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(value);
         layout.addView(b);
-
         b.setOnClickListener(v -> action.run());
     }
 
@@ -221,23 +220,34 @@ public class MainActivity extends Activity {
                 () -> showDashboard());
     }
 
- 
-void showAnalytics(String title) {
-    setup(title);
+    void showAnalytics(String title) {
+        setup(title);
 
-    addText("Video Analytics Dashboard", 22);
+        addText("Video Analytics Dashboard", 22);
 
-    addText("No TikTok account connected yet.", 18);
+        if (accounts.isEmpty()) {
+            addText("No accounts added yet.", 18);
+        } else {
+            addText("Your Saved TikTok Accounts:", 20);
 
-    addButton("Refresh Statistics", () -> {
-        Toast.makeText(this,
-                "Please connect an authorized TikTok account first.",
-                Toast.LENGTH_SHORT).show();
-    });
+            for (String account : accounts) {
+                addText("@" + account, 18);
+            }
 
-    addButton("Back to Dashboard", () -> showDashboard());
-}
+            addText(
+                    "TikTok authorization is not active yet.",
+                    16);
+        }
 
+        addButton("Refresh Statistics", () -> {
+            Toast.makeText(this,
+                    "Real statistics require TikTok authorization.",
+                    Toast.LENGTH_LONG).show();
+        });
+
+        addButton("Back to Dashboard",
+                () -> showDashboard());
+    }
 
     void showPlanner() {
         setup("Content Planner");
