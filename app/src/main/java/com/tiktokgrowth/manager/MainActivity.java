@@ -70,28 +70,40 @@ public class MainActivity extends Activity {
             () -> showPlanner());
     }
 
-    void showAccounts() {
-        setup("Account Management");
+    
+void showAccounts() {
+    setup("Account Management");
 
-        EditText username = new EditText(this);
-        username.setHint("TikTok username");
-        layout.addView(username);
+    EditText username = new EditText(this);
+    username.setHint("Enter TikTok username");
+    layout.addView(username);
 
-        addButton("Save Account", () -> {
-            String name = username.getText().toString().trim();
-            if (!name.isEmpty()) {
-                accounts.add(name);
-                Toast.makeText(this, "Account saved",
-                    Toast.LENGTH_SHORT).show();
-                showAccounts();
-            }
-        });
+    addButton("Add Account", () -> {
+        String name = username.getText().toString().trim();
 
-        addText("Saved Accounts",20);
-
-        for (String account : accounts) {
-            addText("@" + account,18);
+        if (!name.isEmpty()) {
+            accounts.add(name);
+            showAccounts();
+        } else {
+            Toast.makeText(this,
+                "Enter a username",
+                Toast.LENGTH_SHORT).show();
         }
+    });
+
+    addText("My Account List", 22);
+
+    if (accounts.isEmpty()) {
+        addText("No accounts added yet", 16);
+    } else {
+        for (String account : accounts) {
+            addText("@" + account, 18);
+        }
+    }
+
+    addButton("Back to Dashboard", () -> showDashboard());
+}
+
 
         addButton("Back", () -> showDashboard());
     }
