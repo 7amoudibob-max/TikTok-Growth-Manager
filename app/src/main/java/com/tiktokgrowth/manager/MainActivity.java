@@ -221,17 +221,23 @@ public class MainActivity extends Activity {
                 () -> showDashboard());
     }
 
-    void showAnalytics(String title) {
-        setup(title);
+ 
+void showAnalytics(String title) {
+    setup(title);
 
-        addText(
-                "Connect your authorized TikTok account "
-                + "to display real statistics.",
-                18);
+    addText("Video Analytics Dashboard", 22);
 
-        addButton("Back",
-                () -> showDashboard());
-    }
+    addText("No TikTok account connected yet.", 18);
+
+    addButton("Refresh Statistics", () -> {
+        Toast.makeText(this,
+                "Please connect an authorized TikTok account first.",
+                Toast.LENGTH_SHORT).show();
+    });
+
+    addButton("Back to Dashboard", () -> showDashboard());
+}
+
 
     void showPlanner() {
         setup("Content Planner");
