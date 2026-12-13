@@ -1,3 +1,4 @@
+
 package com.tiktokgrowth.manager;
 
 import android.app.Activity;
@@ -6,33 +7,48 @@ import android.graphics.Color;
 import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Button;
+import android.widget.ScrollView;
 
 public class MainActivity extends Activity {
+
+    LinearLayout layout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        LinearLayout layout = new LinearLayout(this);
+        ScrollView scroll = new ScrollView(this);
+        layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setGravity(Gravity.CENTER);
-        layout.setPadding(30, 30, 30, 30);
-        layout.setBackgroundColor(Color.WHITE);
+        layout.setPadding(30, 50, 30, 30);
+        layout.setBackgroundColor(Color.rgb(245,245,250));
 
-        TextView title = new TextView(this);
-        title.setText("TikTok Growth Manager");
-        title.setTextSize(26);
-        title.setTextColor(Color.BLACK);
+        scroll.addView(layout);
+        setContentView(scroll);
 
-        layout.addView(title);
+        addText("TikTok Growth Manager", 28);
+        addText("Your account dashboard", 18);
 
-        TextView subtitle = new TextView(this);
-        subtitle.setText("Account & Analytics Dashboard");
-        subtitle.setTextSize(18);
-        subtitle.setPadding(0, 30, 0, 30);
+        addButton("Account Management");
+        addButton("Video Analytics");
+        addButton("Followers Statistics");
+        addButton("Likes Statistics");
+        addButton("Content Planner");
+    }
 
-        layout.addView(subtitle);
+    void addText(String value, int size) {
+        TextView text = new TextView(this);
+        text.setText(value);
+        text.setTextSize(size);
+        text.setTextColor(Color.BLACK);
+        text.setPadding(0,20,0,20);
+        layout.addView(text);
+    }
 
-        setContentView(layout);
+    void addButton(String value) {
+        Button button = new Button(this);
+        button.setText(value);
+        layout.addView(button);
     }
 }
