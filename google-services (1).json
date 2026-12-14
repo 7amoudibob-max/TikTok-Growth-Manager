@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "314429245853",
+    "project_id": "tiktok-growth-manager",
+    "storage_bucket": "tiktok-growth-manager.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:314429245853:android:303f5dbc59e2d7b0ce4774",
+        "android_client_info": {
+          "package_name": "com.tiktokgrowth.manager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCecYE5W52tU82gZn2dS22BygV0EFp-KCA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
