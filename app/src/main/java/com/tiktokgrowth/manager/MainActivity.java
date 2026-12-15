@@ -16,6 +16,7 @@ public class MainActivity extends Activity {
 
     LinearLayout layout;
     ArrayList<String> accounts = new ArrayList<>();
+    ArrayList<String> ideas = new ArrayList<>();
     SharedPreferences preferences;
 
     @Override
@@ -30,6 +31,12 @@ public class MainActivity extends Activity {
                         "accounts", new HashSet<>());
 
         accounts = new ArrayList<>(savedAccounts);
+
+        Set<String> savedIdeas =
+                preferences.getStringSet(
+                        "ideas", new HashSet<>());
+
+        ideas = new ArrayList<>(savedIdeas);
 
         showDashboard();
     }
@@ -53,7 +60,7 @@ public class MainActivity extends Activity {
         t.setText(value);
         t.setTextSize(size);
         t.setTextColor(Color.BLACK);
-        t.setPadding(5, 20, 5, 20);
+        t.setPadding(5, 15, 5, 15);
         layout.addView(t);
     }
 
@@ -72,8 +79,18 @@ public class MainActivity extends Activity {
                 .apply();
     }
 
+    void saveIdeas() {
+        preferences.edit()
+                .putStringSet(
+                        "ideas",
+                        new HashSet<>(ideas))
+                .apply();
+    }
+
     void showDashboard() {
         setup("TikTok Growth Manager");
+
+        addText("Welcome to your growth dashboard!", 17);
 
         addButton("Account Management",
                 () -> showAccounts());
@@ -196,9 +213,7 @@ public class MainActivity extends Activity {
                 new AlertDialog.Builder(this)
                         .setTitle("Delete All Accounts")
                         .setMessage(
-                                "Are you sure you want to delete ALL "
-                                + accounts.size()
-                                + " saved accounts?")
+                                "Delete all saved accounts?")
                         .setPositiveButton("Delete All",
                                 (dialog, which) -> {
 
@@ -221,28 +236,60 @@ public class MainActivity extends Activity {
     }
 
     void showAnalytics(String title) {
+
         setup(title);
 
-        addText("Video Analytics Dashboard", 22);
+        boolean followers =
+                title.equals("Followers Statistics");
+
+        boolean likes =
+                title.equals("Likes Statistics");
+
+        if (followers) {
+
+            addText("Followers Dashboard", 23);
+            addText("Track your TikTok audience.", 16);
+
+        } else if (likes) {
+
+            addText("Likes Dashboard", 23);
+            addText("Track engagement on your videos.", 16);
+
+        } else {
+
+            addText("Video Analytics Dashboard", 23);
+            addText("Monitor your video performance.", 16);
+        }
+
+        addText("Connected Accounts", 20);
 
         if (accounts.isEmpty()) {
-            addText("No accounts added yet.", 18);
+
+            addText("No accounts added yet.", 16);
+
         } else {
-            addText("Your Saved TikTok Accounts:", 20);
 
             for (String account : accounts) {
                 addText("@" + account, 18);
             }
 
             addText(
-                    "TikTok authorization is not active yet.",
+                    "Authorization Status: Not Connected",
+                    16);
+
+            addText(
+                    "Real statistics will appear here after "
+                    + "authorized TikTok API access is configured.",
                     16);
         }
 
         addButton("Refresh Statistics", () -> {
-            Toast.makeText(this,
-                    "Real statistics require TikTok authorization.",
-                    Toast.LENGTH_LONG).show();
+
+            Toast.makeText(
+                    this,
+                    "TikTok authorization is required.",
+                    Toast.LENGTH_LONG
+            ).show();
         });
 
         addButton("Back to Dashboard",
@@ -250,6 +297,7 @@ public class MainActivity extends Activity {
     }
 
     void showPlanner() {
+
         setup("Content Planner");
 
         EditText idea = new EditText(this);
@@ -261,13 +309,57 @@ public class MainActivity extends Activity {
             String text = idea.getText()
                     .toString().trim();
 
-            if (!text.isEmpty()) {
-                addText(text, 18);
-                idea.setText("");
+            if (text.isEmpty()) {
+
+                Toast.makeText(this,
+                        "Enter a video idea",
+                        Toast.LENGTH_SHORT).show();
+                return;
             }
+
+            ideas.add(text);
+            saveIdeas();
+
+            showPlanner();
+
+            Toast.makeText(this,
+                    "Idea saved successfully",
+                    Toast.LENGTH_SHORT).show();
         });
 
-        addButton("Back",
+        addText("My Saved Ideas (" +
+                ideas.size() + ")", 22);
+
+        if (ideas.isEmpty()) {
+
+            addText("No ideas saved yet.", 16);
+
+        } else {
+
+            for (String savedIdea :
+                    new ArrayList<>(ideas)) {
+
+                addText("• " + savedIdea, 18);
+            }
+        }
+
+        addButton("Delete All Ideas", () -> {
+
+            new AlertDialog.Builder(this)
+                    .setTitle("Delete All Ideas")
+                    .setMessage("Are you sure?")
+                    .setPositiveButton("Delete",
+                            (dialog, which) -> {
+
+                        ideas.clear();
+                        saveIdeas();
+                        showPlanner();
+                    })
+                    .setNegativeButton("Cancel", null)
+                    .show();
+        });
+
+        addButton("Back to Dashboard",
                 () -> showDashboard());
     }
 }
